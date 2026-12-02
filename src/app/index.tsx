@@ -1,98 +1,57 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import Catalogo from "../components/CinePlayFunção/catalogo";
+import Rodape from "../components/CinePlayFunção/footer";
+import Cabecalho from "../components/CinePlayFunção/head";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function HomeScrean() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View style={styles.container}>
+      <ScrollView>
+        <Cabecalho />
+
+        <Catalogo
+          titulo="A EMPREGADA"
+          image={require("../assets/images/AEmpregada.jpg")}
+          descricao="A Empregada (The Housemaid) é um filme de suspense psicológico de 2025 dirigido por Paul Feig,
+baseado no romance best-seller de Freida McFadden."
+          preco={34}
+        />
+
+        <Catalogo
+          titulo="Codigo Alarum"
+          image={require("../assets/images/CodigoAlarum.jpg")}
+          descricao="Código Alarum é um filme de ação e suspense de espionagem de 2025, dirigido por Michael Polish,
+sobre um casal de ex-agentes que vira alvo de agências de inteligência após encontrar um dispositivo com dados ultrassecretos."
+          preco={34}
+        />
+
+        <Catalogo
+          titulo="Esquema de Risco"
+          image={require("../assets/images/EsquemaRisco.jpg")}
+          descricao="Esquema de Risco: Operação Fortune (Operation Fortune: Ruse de Guerre) é um filme de ação, comédia e espionagem de 2023 dirigido por Guy Ritchie e estrelado por Jason Statham. Na trama,
+ o espião Orson Fortune e sua equipe recrutam o astro de Hollywood Danny Francesco para infiltrar-se e impedir a venda de uma tecnologia de armamento mortal nas mãos do bilionário traficante de armas Greg"
+          preco={34}
+        />
+
+        <Catalogo
+          titulo="X-MEN: O Filme"
+          image={require("../assets/images/XMEN.jpg")}
+          descricao="X-Men: O Filme é um filme de super-herói de 2023, dirigido por Bryan Singer e estrelado por Patrick Stewart, Hugh Jackman, e outros. Na trama,
+ os mutantes X-Men enfrentam uma ameaça global enquanto lutam para proteger a humanidade."
+          preco={34}
+        />
+
+        <Rodape />
+      </ScrollView>
+    </View>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
+const styles = {
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundImage: "linear-gradient(to bottom, #1D4ED8, #3B82F6)",
+    padding: 16,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
+};
