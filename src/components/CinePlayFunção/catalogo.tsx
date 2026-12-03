@@ -26,8 +26,8 @@ export default function Catalogo({
 const styles = StyleSheet.create({
   imagem: {
     width: "100%",
-    height: 200,
-    resizeMode: "cover",
+    height: 300,
+    resizeMode: "contain",
     borderRadius: 8,
     marginBottom: 16,
   },
